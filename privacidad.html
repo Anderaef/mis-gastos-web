@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Política de Privacidad — Mis Gastos</title>
+  <style>
+    :root {
+      color-scheme: dark light;
+      --bg: #0e0f12;
+      --card: #18191e;
+      --text: #f1f3f7;
+      --muted: #9aa0ad;
+      --accent: #7cc4ff;
+      --gold: #d7b56d;
+      --border: #2a2d36;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f6f7fb;
+        --card: #ffffff;
+        --text: #16181f;
+        --muted: #5a6070;
+        --accent: #1d6fd6;
+        --gold: #9a7420;
+        --border: #e3e6ee;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+    header {
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    h1 { margin: 0 0 8px; font-size: 2rem; letter-spacing: -0.02em; }
+    .meta { color: var(--muted); font-size: 0.92rem; }
+    .badge {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(124, 196, 255, 0.14);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 24px;
+      margin-bottom: 16px;
+    }
+    h2 {
+      margin: 0 0 10px;
+      font-size: 1.15rem;
+      color: var(--accent);
+    }
+    p { margin: 0 0 10px; }
+    p:last-child { margin-bottom: 0; }
+    ul { margin: 8px 0 0; padding-left: 20px; }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 0.9em;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: rgba(127, 127, 127, 0.15);
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 28px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Política de Privacidad — Mis Gastos</h1>
+      <div class="meta">Última actualización: diciembre de 2026 · Desarrollador: Anderson Espinosa (Anderaef)</div>
+      <div class="badge">100% local en tu dispositivo · Sin cuentas · Sin servidores</div>
+    </header>
+
+    <section>
+      <h2>1. Resumen</h2>
+      <p>
+        <strong>Mis Gastos</strong> está diseñada para funcionar completamente dentro de tu teléfono.
+        La aplicación <strong>no requiere crear una cuenta</strong>, <strong>no pide contraseñas bancarias ni acceso a tu correo</strong>,
+        <strong>no solicita permiso de internet</strong> y <strong>no recopila, transmite ni comparte tus datos financieros</strong>
+        con el desarrollador ni con terceros.
+      </p>
+    </section>
+
+    <section>
+      <h2>2. Información que procesa la aplicación (solo en tu celular)</h2>
+      <p>Para registrar tus gastos automáticamente, Mis Gastos procesa de forma exclusivamente local:</p>
+      <ul>
+        <li><strong>Notificaciones financieras:</strong> mediante el permiso de <em>Acceso a notificaciones</em> de Android, la app lee localmente los avisos que llegan a tu celular desde apps bancarias, Google Wallet, SMS bancarios o correos de alerta, únicamente para extraer el monto, el comercio, la fecha y el banco.</li>
+        <li><strong>Exclusiones de privacidad:</strong> las aplicaciones de mensajería y redes sociales (como WhatsApp, Telegram, Instagram, Messenger o Facebook) están excluidas por diseño y no se procesan. También se ignoran códigos de seguridad (OTP), publicidad bancaria y avisos de inicio de sesión.</li>
+        <li><strong>Datos opcionales de tu perfil y finanzas:</strong> tu nombre o apodo, foto de perfil opcional, día de pago, país y moneda elegida, presupuestos, metas de ahorro, ingresos fijos y categorías propias.</li>
+      </ul>
+      <p>
+        <strong>Lo que nunca se guarda:</strong> números de tarjeta, CVV, contraseñas bancarias ni credenciales de correo.
+      </p>
+    </section>
+
+    <section>
+      <h2>3. Almacenamiento y seguridad</h2>
+      <ul>
+        <li>Todos tus datos se guardan en una base de datos SQLite en la carpeta privada de la aplicación dentro de tu teléfono.</li>
+        <li>La aplicación desactiva las copias de seguridad automáticas en la nube de Android (<code>allowBackup=false</code>).</li>
+        <li>Incluye bloqueo opcional con huella digital o PIN del dispositivo y <em>Modo privado</em> para ocultar tus montos en aplicaciones recientes y bloquear capturas de pantalla.</li>
+        <li>Solo tú decides cuándo exportar un respaldo en Excel o un reporte en PDF a la carpeta de Descargas de tu celular.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>4. Permisos de Android que utiliza la aplicación</h2>
+      <ul>
+        <li><strong>Acceso a notificaciones (<code>BIND_NOTIFICATION_LISTENER_SERVICE</code>):</strong> función principal de la app para detectar gastos e ingresos a partir de avisos bancarios y de compras.</li>
+        <li><strong>Notificaciones (<code>POST_NOTIFICATIONS</code>):</strong> para enviarte alertas locales cuando alcanzas el 80% o el 100% de tu presupuesto o antes de un cobro recurrente.</li>
+        <li><strong>Batería sin restricciones (<code>REQUEST_IGNORE_BATTERY_OPTIMIZATIONS</code>, opcional):</strong> evita que el sistema operativo detenga el lector de notificaciones en segundo plano.</li>
+        <li><strong>Biometría (<code>USE_BIOMETRIC</code>):</strong> para proteger el acceso a la app con la huella o PIN del celular.</li>
+        <li><strong>Cámara o galería (opcional):</strong> únicamente si decides elegir una foto para tu perfil; la imagen se guarda solo en la carpeta privada de la app.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>5. Compras y suscripciones (Google Play)</h2>
+      <p>
+        La suscripción opcional <strong>Mis Gastos Pro</strong> se gestiona íntegramente a través de <strong>Google Play Billing</strong>.
+        El desarrollador nunca recibe ni almacena los datos de tu tarjeta o método de pago. Puedes consultar la política de privacidad de Google Play en
+        <a href="https://policies.google.com/privacy" style="color: var(--accent);">policies.google.com/privacy</a>
+        y administrar o cancelar tu suscripción en cualquier momento desde Google Play.
+      </p>
+    </section>
+
+    <section>
+      <h2>6. Control y eliminación de tus datos</h2>
+      <p>
+        Tienes control total sobre tu información en todo momento. Puedes eliminar todos tus movimientos, presupuestos, metas y tu perfil directamente desde
+        <strong>Ajustes → Borrar todos los datos</strong>, o simplemente desinstalando la aplicación. Al no existir servidores externos, no queda ninguna copia fuera de tu dispositivo.
+      </p>
+    </section>
+
+    <section>
+      <h2>7. Privacidad de menores</h2>
+      <p>
+        Mis Gastos no está dirigida específicamente a menores de 13 años y no recopila información personal de ningún usuario en servidores externos.
+      </p>
+    </section>
+
+    <section>
+      <h2>8. Cambios y contacto</h2>
+      <p>
+        Si actualizamos esta política, publicaremos la nueva versión en esta misma página con la fecha correspondiente.
+        Si tienes dudas o consultas sobre privacidad, puedes escribir a:
+        <a href="mailto:anderespifei@gmail.com" style="color: var(--accent);"><strong>anderespifei@gmail.com</strong></a>.
+      </p>
+    </section>
+
+    <footer>
+      Mis Gastos · Desarrollado por Anderson Espinosa (Anderaef)
+    </footer>
+  </main>
+</body>
+</html>
